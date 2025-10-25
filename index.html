@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <style>
+         body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f9d423, #ff4e50);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 50px 0;
+  }
+
+  
+  #item {
+    background: #ffffffdd;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    width: 380px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+  }
+  input#todo {
+    width: calc(100% - 20px);
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 2px solid #ddd;
+    outline: none;
+    font-size: 16px;
+    transition: border 0.3s, box-shadow 0.3s;
+  }
+
+  input#todo:focus {
+    border-color: #ff6b6b;
+    box-shadow: 0 0 8px rgba(255, 107, 107, 0.5);
+  }
+
+  
+  button {
+    padding: 10px 16px;
+    margin-right: 6px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    color: black;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  button:hover {
+    
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+
+  button:nth-child(2) { 
+    background: linear-gradient(45deg, #56ab2f, #a8e063);
+  }
+
+  button:nth-child(3) { 
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+  }
+
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    
+  }
+
+  li:hover {
+    
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  }
+
+  li input[type="text"] {
+    border: none;
+    background: transparent;
+    width: 60%;
+    font-size: 16px;
+    color: #333;
+  }
+
+  li button {
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 6px;
+    font-weight: bold;
+  }
+
+  li button:nth-child(2) { 
+    background: linear-gradient(45deg, #ffb347, #ffcc33);
+    color: #333;
+  }
+
+  li button:nth-child(3) { 
+    background: linear-gradient(45deg, #ff5f6d, #ffc371);
+  }
+  @media (max-width: 500px) {
+    #item {
+        padding: 20px;
+    }
+
+    li input[type="text"] {
+        width: 100%; 
+    }
+
+    li button {
+        flex: 1 1 48%; 
+        margin: 4px 0;
+    }
+
+    button {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+}
+  </style>
+</head>
+<body>
+    <div id="item">
+        <h1>To-Do List</h1>
+<input type="text" placeholder="enter what you add in to-do" id="todo" onkeydown="add(event)">
+    <button onclick="text()">Add</button>
+    <button onclick="clearAll()">Delete all</button>
+    <div>
+  <ul id="list"></ul>
+  </div>
+</div>
+ <script>
+        var list = document.getElementById('list')
+        function text(){
+            var todo = document.getElementById('todo')
+             list.innerHTML += `<li>
+             <input type = 'text' value = '${todo.value}' disabled> 
+                          <button onclick = "edit(event)">Edit Item</button>
+               <button onclick = "deletetodo(event)">delete Item</button>  </li>`
+             todo.value = ''
+        }
+  function add(event) {
+    if (event.keyCode === 13) { 
+      text();
+    }
+  }
+
+  function deletetodo(event){
+event.target.parentNode.remove()
+  }
+
+function edit(event) {
+  var input = event.target.parentNode.querySelector('input');
+  input.disabled = false;
+  input.focus();
+  event.target.textContent = 'Update';
+  event.target.setAttribute("onclick", "update(event)");
+}
+
+function update(event){
+     var input = event.target.parentNode.querySelector('input');
+  input.disabled = true;
+  event.target.textContent = 'Edit';
+  event.target.setAttribute("onclick", "edit(event)");
+}
+
+function clearAll(){
+     list.innerHTML = '';
+}
+    </script>
+</body>
+</html>
